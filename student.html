@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ІнфоКвест — Вебквести з інформатики</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/infoquest-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body><div id="demo-bar"><span><b>Демо-версія інтерфейсу ІнфоКвест.</b> Дані умовні, збереження вимкнено.</span><nav><a href="index.html">Про проєкт</a><a href="login.html">Вхід</a><a href="student.html" class=on>Учень: вебквести</a><a href="quest.html">Етап із Python</a><a href="results.html">Мої результати</a><a href="teacher.html">Кабінет учителя</a><a href="builder.html">Конструктор</a><a href="journal.html">Журнал</a></nav></div>
+<div id="demo-toast">У демо-версії ця дія недоступна. Повна платформа працює на сервері Django.</div>
+<style>#demo-bar{position:sticky;top:0;z-index:1000;background:#1e293b;color:#e2e8f0;font:13px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}#demo-bar nav{display:flex;flex-wrap:wrap;gap:4px}#demo-bar a{color:#e2e8f0;text-decoration:none;padding:3px 9px;border-radius:999px}#demo-bar a:hover{background:#334155}#demo-bar a.on{background:#a3e635;color:#1e293b;font-weight:600}#demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font:14px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;z-index:1001}#demo-toast.show{opacity:1}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){var t=document.getElementById('demo-toast');function toast(){t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();toast()})});document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast()})});});</script>
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="assets/img/infoquest-icon.svg" alt="" width="44" height="44">
+      <span>
+        <span class="brand-name">Інфо<b>Квест</b></span>
+        <span class="brand-tag">Вебквести з інформатики</span>
+      </span>
+    </a>
+
+    
+    <nav class="nav-pills">
+      
+        <a href="#" class="active"><i data-lucide="compass" class="ic"></i>Мої вебквести</a>
+        <a href="#" class=""><i data-lucide="trophy" class="ic"></i>Мої результати</a>
+      
+    </nav>
+    
+
+    <div class="topbar-right">
+      <div class="seg">
+        <a href="#" class="on">UA</a>
+        <a href="#" class="">EN</a>
+      </div>
+      
+        <span class="role-chip student">
+          Учень
+        </span>
+        <span class="who">Ірина Савчук</span>
+        
+        <form method="post" action="#">
+          <button class="icon-btn" type="submit" title="Вийти"><i data-lucide="log-out" class="ic"></i></button>
+        </form>
+      
+    </div>
+  </div>
+  
+  <nav class="container m-nav">
+    
+      <a href="#" class="active">Мої вебквести</a>
+      <a href="#" class="">Мої результати</a>
+    
+  </nav>
+  
+</header>
+
+<main class="container main">
+  
+<section class="stack-lg">
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="stack">
+        <div class="chip-light">Ірина Савчук • 10-А</div>
+        <h1>Досліджуйте. Програмуйте. Працюйте в команді.</h1>
+        <p>Вебквести з інформатики за моделлю Б. Доджа: реальні задачі, власний код на Python і спільний результат команди.</p>
+        <form method="post" class="join-form">
+          <input type="text" name="code" maxlength="12" placeholder="Код доступу, напр. INF-104" required>
+          <button type="submit">Приєднатися</button>
+        </form>
+      </div>
+      <div class="hero-side">
+        <div class="hero-side-title">Структура кожного вебквесту</div>
+        <div class="hero-step"><span>1</span>Вступ</div><div class="hero-step"><span>2</span>Завдання</div><div class="hero-step"><span>3</span>Процес</div><div class="hero-step"><span>4</span>Ресурси</div><div class="hero-step"><span>5</span>Оцінювання</div><div class="hero-step"><span>6</span>Висновок</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2 class="h2">Призначені вебквести (10-А)</h2>
+    <div class="grid-2">
+      
+      <article class="quest-card cv-ocean">
+        <div class="quest-card-head">
+          <i data-lucide="bar-chart-3" class="qc-watermark"></i>
+          <div class="row-between">
+            <span class="qc-icon"><i data-lucide="bar-chart-3" class="ic-lg"></i></span>
+            <span class="chip-glass small bold">10 клас</span>
+          </div>
+          <span class="qc-type">Аналітичне завдання</span>
+          <h3>Відкриті дані громади</h3>
+          <p>Обчислювальне мислення: опрацювання даних</p>
+        </div>
+        <div class="quest-card-body">
+          <div class="meta">
+            <span><i data-lucide="users" class="ic qc-c"></i>Командний</span>
+            <span><i data-lucide="map-pin" class="ic qc-c"></i>5 етапів</span>
+            <span><i data-lucide="clock" class="ic qc-c"></i>3 уроків</span>
+            <span class="mono">INF-318</span>
+          </div>
+          <div>
+            <div class="row-between small bold"><span>2 / 5</span><span class="qc-c">40%</span></div>
+            <div class="progress"><span style="width: 40%"></span></div>
+          </div>
+          <a class="btn qc-btn btn-block" href="#">Продовжити<i data-lucide="arrow-right" class="ic"></i></a>
+        </div>
+      </article>
+      
+      <article class="quest-card cv-berry">
+        <div class="quest-card-head">
+          <i data-lucide="search" class="qc-watermark"></i>
+          <div class="row-between">
+            <span class="qc-icon"><i data-lucide="search" class="ic-lg"></i></span>
+            <span class="chip-glass small bold">10 клас</span>
+          </div>
+          <span class="qc-type">Журналістське розслідування</span>
+          <h3>Цифровий слід: хто я в мережі?</h3>
+          <p>Цифрова безпека, етика та правові норми</p>
+        </div>
+        <div class="quest-card-body">
+          <div class="meta">
+            <span><i data-lucide="users" class="ic qc-c"></i>Командний</span>
+            <span><i data-lucide="map-pin" class="ic qc-c"></i>5 етапів</span>
+            <span><i data-lucide="clock" class="ic qc-c"></i>2 уроків</span>
+            <span class="mono">INF-207</span>
+          </div>
+          <div>
+            <div class="row-between small bold"><span>5 / 5</span><span class="qc-c">100%</span></div>
+            <div class="progress"><span style="width: 100%"></span></div>
+          </div>
+          <a class="btn qc-btn btn-block" href="#">Продовжити<i data-lucide="arrow-right" class="ic"></i></a>
+        </div>
+      </article>
+      
+      <article class="quest-card cv-forest">
+        <div class="quest-card-head">
+          <i data-lucide="code-2" class="qc-watermark"></i>
+          <div class="row-between">
+            <span class="qc-icon"><i data-lucide="code-2" class="ic-lg"></i></span>
+            <span class="chip-glass small bold">10 клас</span>
+          </div>
+          <span class="qc-type">Аналітичне завдання</span>
+          <h3>Код під мікроскопом</h3>
+          <p>Алгоритмізація та ефективність</p>
+        </div>
+        <div class="quest-card-body">
+          <div class="meta">
+            <span><i data-lucide="users" class="ic qc-c"></i>Командний</span>
+            <span><i data-lucide="map-pin" class="ic qc-c"></i>5 етапів</span>
+            <span><i data-lucide="clock" class="ic qc-c"></i>2 уроків</span>
+            <span class="mono">INF-104</span>
+          </div>
+          <div>
+            <div class="row-between small bold"><span>0 / 5</span><span class="qc-c">0%</span></div>
+            <div class="progress"><span style="width: 0%"></span></div>
+          </div>
+          <a class="btn qc-btn btn-block" href="#">Почати<i data-lucide="arrow-right" class="ic"></i></a>
+        </div>
+      </article>
+      
+      <article class="quest-card cv-honey">
+        <div class="quest-card-head">
+          <i data-lucide="map" class="qc-watermark"></i>
+          <div class="row-between">
+            <span class="qc-icon"><i data-lucide="map" class="ic-lg"></i></span>
+            <span class="chip-glass small bold">11 клас</span>
+          </div>
+          <span class="qc-type">Проєктування</span>
+          <h3>Маршрут до укриття</h3>
+          <p>Алгоритми на графах</p>
+        </div>
+        <div class="quest-card-body">
+          <div class="meta">
+            <span><i data-lucide="users" class="ic qc-c"></i>Командний</span>
+            <span><i data-lucide="map-pin" class="ic qc-c"></i>4 етапів</span>
+            <span><i data-lucide="clock" class="ic qc-c"></i>3 уроків</span>
+            <span class="mono">INF-512</span>
+          </div>
+          <div>
+            <div class="row-between small bold"><span>1 / 4</span><span class="qc-c">25%</span></div>
+            <div class="progress"><span style="width: 25%"></span></div>
+          </div>
+          <a class="btn qc-btn btn-block" href="#">Продовжити<i data-lucide="arrow-right" class="ic"></i></a>
+        </div>
+      </article>
+      
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-in">
+    <span><b>ІнфоКвест</b> • навчальна платформа вебквестів з інформатики</span>
+    <span>Модель вебквесту Б. Доджа • Python • Django</span>
+  </div>
+</footer>
+
+<div id="toasts" class="toasts">
+  
+</div>
+
+
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/app.js"
+        data-running="Завантаження Python у браузері…" data-no-output="(програма нічого не вивела)"
+        data-confirm-text="Видалити безповоротно?" data-copied="Код скопійовано"></script>
+
+</body>
+</html>

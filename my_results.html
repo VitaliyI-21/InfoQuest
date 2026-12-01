@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.results }} — {{ t.app_name }}{% endblock %}
+{% block content %}
+<section class="stack-lg">
+  <div class="grid-3">
+    <div class="card stat"><div class="stat-label">{{ t.stages_done }}</div><div class="stat-value">{{ stages_done }} / {{ stages_total }}</div></div>
+    <div class="card stat"><div class="stat-label">{{ t.quests_count }}</div><div class="stat-value">{{ rows|length }}</div></div>
+    <div class="card stat"><div class="stat-label">{{ t.badges }}</div><div class="stat-value">{{ badges|length }}</div></div>
+  </div>
+
+  <div class="card card-lg">
+    <h2 class="h3 mb">{{ t.results }}</h2>
+    <table class="table">
+      <thead><tr><th>{{ t.webquest }}</th><th>{{ t.stages_title }}</th><th class="num">{{ t.points }}</th><th class="right">{{ t.grade }}</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td><a class="bold" href="{% url 'quest_section' r.quest.pk 'intro' %}">{{ r.quest.title }}</a><div class="xs muted mono">{{ r.quest.access_code }}</div></td>
+          <td>{{ r.summary.done }}/{{ r.summary.total }}</td>
+          <td class="num">{{ r.summary.auto }}/{{ r.summary.auto_max }}</td>
+          <td class="right">{% if r.summary.grade %}<span class="grade-chip">{{ r.summary.grade }} / 12</span>{% else %}<span class="xs muted">{{ t.awaiting_eval }}</span>{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="muted">{{ t.no_quests }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-lg">
+    <h2 class="h3 mb">{{ t.badges }}</h2>
+    <div class="badge-wrap">
+      {% for b in badges %}
+        <span class="badge-chip" title="{{ b.quest.title }}">
+          {% if b.stage %}💻 {{ b.stage.title }}
+          {% elif b.code == 'first_step' %}🚀 {{ t.badge_first_step }} · {{ b.quest.access_code }}
+          {% elif b.code == 'clean_code' %}✨ {{ t.badge_clean_code }} · {{ b.quest.access_code }}
+          {% elif b.code == 'finisher' %}🏁 {{ t.badge_finisher }} · {{ b.quest.access_code }}
+          {% elif b.code == 'reflective' %}💬 {{ t.badge_reflective }} · {{ b.quest.access_code }}{% endif %}
+        </span>
+      {% empty %}
+        <span class="small muted">{{ t.no_badges }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

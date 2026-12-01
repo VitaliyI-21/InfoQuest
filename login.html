@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ t.login }} — {{ t.app_name }}{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="hero login-hero">
+    <div class="login-brand"><img src="{% static 'img/infoquest-icon-dark.svg' %}" alt="" width="56" height="56"><span class="brand-name on-dark">{{ t.app_name|slice:":4" }}<b>{{ t.app_name|slice:"4:" }}</b></span></div>
+    <div class="chip-light">{{ t.tagline }}</div>
+    <h1>{{ t.login_title }}</h1>
+    <p>{{ t.login_text }}</p>
+    <ul class="hero-list">
+      <li><span>1</span>{{ t.login_point1 }}</li>
+      <li><span>2</span>{{ t.login_point2 }}</li>
+      <li><span>3</span>{{ t.login_point3 }}</li>
+    </ul>
+  </div>
+  <div class="card login-card">
+    <h2>{{ t.login }}</h2>
+    {% if form.errors %}<div class="alert error">{{ t.login_error }}</div>{% endif %}
+    <form method="post" class="stack">{% csrf_token %}
+      <label class="field"><span class="label">{{ t.username }}</span>
+        <input class="input" type="text" name="username" autofocus autocomplete="username" required value="{{ form.username.value|default:'' }}">
+      </label>
+      <label class="field"><span class="label">{{ t.password }}</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary btn-block" type="submit"><i data-lucide="log-in" class="ic"></i>{{ t.login }}</button>
+    </form>
+    <div class="demo-box">
+      <div class="label">{{ t.demo_accounts }}</div>
+      <div>{{ t.teacher }}: <code>teacher</code> / <code>teacher123</code></div>
+      <div>{{ t.student }}: <code>s101</code> / <code>student123</code> (10-А)</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

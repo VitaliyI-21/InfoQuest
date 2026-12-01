@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Увійти — ІнфоКвест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/infoquest-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body><div id="demo-bar"><span><b>Демо-версія інтерфейсу ІнфоКвест.</b> Дані умовні, збереження вимкнено.</span><nav><a href="index.html">Про проєкт</a><a href="login.html" class=on>Вхід</a><a href="student.html">Учень: вебквести</a><a href="quest.html">Етап із Python</a><a href="results.html">Мої результати</a><a href="teacher.html">Кабінет учителя</a><a href="builder.html">Конструктор</a><a href="journal.html">Журнал</a></nav></div>
+<div id="demo-toast">У демо-версії ця дія недоступна. Повна платформа працює на сервері Django.</div>
+<style>#demo-bar{position:sticky;top:0;z-index:1000;background:#1e293b;color:#e2e8f0;font:13px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}#demo-bar nav{display:flex;flex-wrap:wrap;gap:4px}#demo-bar a{color:#e2e8f0;text-decoration:none;padding:3px 9px;border-radius:999px}#demo-bar a:hover{background:#334155}#demo-bar a.on{background:#a3e635;color:#1e293b;font-weight:600}#demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font:14px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;z-index:1001}#demo-toast.show{opacity:1}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){var t=document.getElementById('demo-toast');function toast(){t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();toast()})});document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast()})});});</script>
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="assets/img/infoquest-icon.svg" alt="" width="44" height="44">
+      <span>
+        <span class="brand-name">Інфо<b>Квест</b></span>
+        <span class="brand-tag">Вебквести з інформатики</span>
+      </span>
+    </a>
+
+    
+
+    <div class="topbar-right">
+      <div class="seg">
+        <a href="#" class="on">UA</a>
+        <a href="#" class="">EN</a>
+      </div>
+      
+    </div>
+  </div>
+  
+</header>
+
+<main class="container main">
+  
+<section class="login-wrap">
+  <div class="hero login-hero">
+    <div class="login-brand"><img src="assets/img/infoquest-icon-dark.svg" alt="" width="56" height="56"><span class="brand-name on-dark">Інфо<b>Квест</b></span></div>
+    <div class="chip-light">Вебквести з інформатики</div>
+    <h1>Вебквести з інформатики для учнів і вчителів</h1>
+    <p>Досліджуйте, програмуйте та працюйте в команді за моделлю вебквесту Б. Доджа.</p>
+    <ul class="hero-list">
+      <li><span>1</span>Вчитель створює вебквест у конструкторі й публікує його для класу</li>
+      <li><span>2</span>Учні проходять етапи: тести, задачі з Python, творчі завдання</li>
+      <li><span>3</span>Бали, рубрика та оцінка за 12-бальною шкалою — у журналі</li>
+    </ul>
+  </div>
+  <div class="card login-card">
+    <h2>Увійти</h2>
+    
+    <form method="post" class="stack">
+      <label class="field"><span class="label">Логін</span>
+        <input class="input" type="text" name="username" autofocus autocomplete="username" required value="">
+      </label>
+      <label class="field"><span class="label">Пароль</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <input type="hidden" name="next" value="">
+      <button class="btn btn-primary btn-block" type="submit"><i data-lucide="log-in" class="ic"></i>Увійти</button>
+    </form>
+    <div class="demo-box">
+      <div class="label">Демо-облікові записи після команди seed_demo</div>
+      <div>Учитель: <code>teacher</code> / <code>teacher123</code></div>
+      <div>Учень: <code>s101</code> / <code>student123</code> (10-А)</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-in">
+    <span><b>ІнфоКвест</b> • навчальна платформа вебквестів з інформатики</span>
+    <span>Модель вебквесту Б. Доджа • Python • Django</span>
+  </div>
+</footer>
+
+<div id="toasts" class="toasts">
+  
+</div>
+
+
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/app.js"
+        data-running="Завантаження Python у браузері…" data-no-output="(програма нічого не вивела)"
+        data-confirm-text="Видалити безповоротно?" data-copied="Код скопійовано"></script>
+
+</body>
+</html>

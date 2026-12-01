@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мої вебквести — ІнфоКвест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/infoquest-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body><div id="demo-bar"><span><b>Демо-версія інтерфейсу ІнфоКвест.</b> Дані умовні, збереження вимкнено.</span><nav><a href="index.html">Про проєкт</a><a href="login.html">Вхід</a><a href="student.html">Учень: вебквести</a><a href="quest.html">Етап із Python</a><a href="results.html">Мої результати</a><a href="teacher.html" class=on>Кабінет учителя</a><a href="builder.html">Конструктор</a><a href="journal.html">Журнал</a></nav></div>
+<div id="demo-toast">У демо-версії ця дія недоступна. Повна платформа працює на сервері Django.</div>
+<style>#demo-bar{position:sticky;top:0;z-index:1000;background:#1e293b;color:#e2e8f0;font:13px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}#demo-bar nav{display:flex;flex-wrap:wrap;gap:4px}#demo-bar a{color:#e2e8f0;text-decoration:none;padding:3px 9px;border-radius:999px}#demo-bar a:hover{background:#334155}#demo-bar a.on{background:#a3e635;color:#1e293b;font-weight:600}#demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font:14px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;z-index:1001}#demo-toast.show{opacity:1}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){var t=document.getElementById('demo-toast');function toast(){t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();toast()})});document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast()})});});</script>
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="assets/img/infoquest-icon.svg" alt="" width="44" height="44">
+      <span>
+        <span class="brand-name">Інфо<b>Квест</b></span>
+        <span class="brand-tag">Вебквести з інформатики</span>
+      </span>
+    </a>
+
+    
+    <nav class="nav-pills">
+      
+        <a href="#" class="active"><i data-lucide="layout-grid" class="ic"></i>Мої вебквести</a>
+        <a href="#" class=""><i data-lucide="pencil-ruler" class="ic"></i>Конструктор</a>
+        <a href="#" class=""><i data-lucide="table" class="ic"></i>Журнал</a>
+        <a href="#" class=""><i data-lucide="message-square" class="ic"></i>Відгуки</a>
+      
+    </nav>
+    
+
+    <div class="topbar-right">
+      <div class="seg">
+        <a href="#" class="on">UA</a>
+        <a href="#" class="">EN</a>
+      </div>
+      
+        <span class="role-chip teacher">
+          Учитель
+        </span>
+        <span class="who">Віталій Литвиненко</span>
+        <a class="icon-btn" href="#" title="Адміністрування"><i data-lucide="settings" class="ic"></i></a>
+        <form method="post" action="#">
+          <button class="icon-btn" type="submit" title="Вийти"><i data-lucide="log-out" class="ic"></i></button>
+        </form>
+      
+    </div>
+  </div>
+  
+  <nav class="container m-nav">
+    
+      <a href="#" class="active">Мої вебквести</a>
+      <a href="#" class="">Конструктор</a>
+      <a href="#" class="">Журнал</a>
+      <a href="#" class="">Відгуки</a>
+    
+  </nav>
+  
+</header>
+
+<main class="container main">
+  
+<section class="stack-lg">
+  <div class="row-between wrap">
+    <div>
+      <h1 class="h1">Мої вебквести</h1>
+      <p class="small muted">Кабінет учителя інформатики • Класи: 10-А, 10-Б</p>
+    </div>
+    <a class="btn btn-gradient" href="#"><i data-lucide="plus" class="ic"></i>Новий вебквест</a>
+  </div>
+
+  <div class="card no-pad scroll-x">
+    <table class="table">
+      <thead><tr><th>Назва</th><th>Тип завдання за Б. Доджем</th><th>Класи</th><th>Код</th><th>Статус</th><th class="num">Етапів</th><th class="num">Команд</th><th></th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="bold"><span class="qc-title"><span class="qc-mini cv-ocean"><i data-lucide="bar-chart-3" class="ic"></i></span>Відкриті дані громади</span></td>
+          <td class="xs">Аналітичне завдання</td>
+          <td class="xs">10-А</td>
+          <td class="mono xs nowrap">INF-318</td>
+          <td><span class="status published">Опубліковано</span></td>
+          <td class="num">5</td>
+          <td class="num">5</td>
+          <td class="actions">
+            <a class="btn-mini" href="#">Редагувати</a>
+            <a class="btn-mini" href="#">Перегляд</a>
+            <a class="btn-mini indigo" href="#">Журнал</a>
+          </td>
+        </tr>
+      
+        <tr>
+          <td class="bold"><span class="qc-title"><span class="qc-mini cv-berry"><i data-lucide="search" class="ic"></i></span>Цифровий слід: хто я в мережі?</span></td>
+          <td class="xs">Журналістське розслідування</td>
+          <td class="xs">10-А</td>
+          <td class="mono xs nowrap">INF-207</td>
+          <td><span class="status published">Опубліковано</span></td>
+          <td class="num">5</td>
+          <td class="num">5</td>
+          <td class="actions">
+            <a class="btn-mini" href="#">Редагувати</a>
+            <a class="btn-mini" href="#">Перегляд</a>
+            <a class="btn-mini indigo" href="#">Журнал</a>
+          </td>
+        </tr>
+      
+        <tr>
+          <td class="bold"><span class="qc-title"><span class="qc-mini cv-forest"><i data-lucide="code-2" class="ic"></i></span>Код під мікроскопом</span></td>
+          <td class="xs">Аналітичне завдання</td>
+          <td class="xs">10-А</td>
+          <td class="mono xs nowrap">INF-104</td>
+          <td><span class="status published">Опубліковано</span></td>
+          <td class="num">5</td>
+          <td class="num">5</td>
+          <td class="actions">
+            <a class="btn-mini" href="#">Редагувати</a>
+            <a class="btn-mini" href="#">Перегляд</a>
+            <a class="btn-mini indigo" href="#">Журнал</a>
+          </td>
+        </tr>
+      
+        <tr>
+          <td class="bold"><span class="qc-title"><span class="qc-mini cv-honey"><i data-lucide="map" class="ic"></i></span>Маршрут до укриття</span></td>
+          <td class="xs">Проєктування</td>
+          <td class="xs">11-А</td>
+          <td class="mono xs nowrap">INF-512</td>
+          <td><span class="status published">Опубліковано</span></td>
+          <td class="num">5</td>
+          <td class="num">5</td>
+          <td class="actions">
+            <a class="btn-mini" href="#">Редагувати</a>
+            <a class="btn-mini" href="#">Перегляд</a>
+            <a class="btn-mini indigo" href="#">Журнал</a>
+          </td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-in">
+    <span><b>ІнфоКвест</b> • навчальна платформа вебквестів з інформатики</span>
+    <span>Модель вебквесту Б. Доджа • Python • Django</span>
+  </div>
+</footer>
+
+<div id="toasts" class="toasts">
+  
+</div>
+
+
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/app.js"
+        data-running="Завантаження Python у браузері…" data-no-output="(програма нічого не вивела)"
+        data-confirm-text="Видалити безповоротно?" data-copied="Код скопійовано"></script>
+
+</body>
+</html>

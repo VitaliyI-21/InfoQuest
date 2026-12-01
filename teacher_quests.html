@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.nav_tquests }} — {{ t.app_name }}{% endblock %}
+{% block content %}
+<section class="stack-lg">
+  <div class="row-between wrap">
+    <div>
+      <h1 class="h1">{{ t.teacher_quests_title }}</h1>
+      <p class="small muted">{{ t.teacher_cabinet }} • {{ t.classes }}: {% for c in classes %}{{ c }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</p>
+    </div>
+    <a class="btn btn-gradient" href="{% url 'quest_create' %}"><i data-lucide="plus" class="ic"></i>{{ t.new_quest }}</a>
+  </div>
+
+  <div class="card no-pad scroll-x">
+    <table class="table">
+      <thead><tr><th>{{ t.title_col }}</th><th>{{ t.dodge_type }}</th><th>{{ t.classes }}</th><th>{{ t.code }}</th><th>{{ t.status }}</th><th class="num">{{ t.stages_count }}</th><th class="num">{{ t.teams_count }}</th><th></th></tr></thead>
+      <tbody>
+      {% for q in quests %}
+        <tr>
+          <td class="bold"><span class="qc-title"><span class="qc-mini cv-{{ q.cover_theme }}"><i data-lucide="{{ q.cover_icon }}" class="ic"></i></span>{{ q.title }}</span></td>
+          <td class="xs">{{ q.get_task_type_display }}</td>
+          <td class="xs">{% for c in q.classes.all %}{{ c }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+          <td class="mono xs nowrap">{{ q.access_code }}</td>
+          <td><span class="status {{ q.status }}">{{ q.get_status_display }}</span></td>
+          <td class="num">{{ q.n_stages }}</td>
+          <td class="num">{{ q.n_teams }}</td>
+          <td class="actions">
+            <a class="btn-mini" href="{% url 'quest_edit' q.pk %}">{{ t.edit }}</a>
+            <a class="btn-mini" href="{% url 'quest_section' q.pk 'intro' %}">{{ t.preview }}</a>
+            <a class="btn-mini indigo" href="{% url 'journal' q.pk %}">{{ t.journal }}</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8" class="muted">{{ t.empty }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конструктор вебквесту — ІнфоКвест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/infoquest-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body><div id="demo-bar"><span><b>Демо-версія інтерфейсу ІнфоКвест.</b> Дані умовні, збереження вимкнено.</span><nav><a href="index.html">Про проєкт</a><a href="login.html">Вхід</a><a href="student.html">Учень: вебквести</a><a href="quest.html">Етап із Python</a><a href="results.html">Мої результати</a><a href="teacher.html">Кабінет учителя</a><a href="builder.html" class=on>Конструктор</a><a href="journal.html">Журнал</a></nav></div>
+<div id="demo-toast">У демо-версії ця дія недоступна. Повна платформа працює на сервері Django.</div>
+<style>#demo-bar{position:sticky;top:0;z-index:1000;background:#1e293b;color:#e2e8f0;font:13px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}#demo-bar nav{display:flex;flex-wrap:wrap;gap:4px}#demo-bar a{color:#e2e8f0;text-decoration:none;padding:3px 9px;border-radius:999px}#demo-bar a:hover{background:#334155}#demo-bar a.on{background:#a3e635;color:#1e293b;font-weight:600}#demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font:14px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;z-index:1001}#demo-toast.show{opacity:1}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){var t=document.getElementById('demo-toast');function toast(){t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();toast()})});document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast()})});});</script>
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="assets/img/infoquest-icon.svg" alt="" width="44" height="44">
+      <span>
+        <span class="brand-name">Інфо<b>Квест</b></span>
+        <span class="brand-tag">Вебквести з інформатики</span>
+      </span>
+    </a>
+
+    
+    <nav class="nav-pills">
+      
+        <a href="#" class=""><i data-lucide="layout-grid" class="ic"></i>Мої вебквести</a>
+        <a href="#" class="active"><i data-lucide="pencil-ruler" class="ic"></i>Конструктор</a>
+        <a href="#" class=""><i data-lucide="table" class="ic"></i>Журнал</a>
+        <a href="#" class=""><i data-lucide="message-square" class="ic"></i>Відгуки</a>
+      
+    </nav>
+    
+
+    <div class="topbar-right">
+      <div class="seg">
+        <a href="#" class="on">UA</a>
+        <a href="#" class="">EN</a>
+      </div>
+      
+        <span class="role-chip teacher">
+          Учитель
+        </span>
+        <span class="who">Віталій Литвиненко</span>
+        <a class="icon-btn" href="#" title="Адміністрування"><i data-lucide="settings" class="ic"></i></a>
+        <form method="post" action="#">
+          <button class="icon-btn" type="submit" title="Вийти"><i data-lucide="log-out" class="ic"></i></button>
+        </form>
+      
+    </div>
+  </div>
+  
+  <nav class="container m-nav">
+    
+      <a href="#" class="">Мої вебквести</a>
+      <a href="#" class="active">Конструктор</a>
+      <a href="#" class="">Журнал</a>
+      <a href="#" class="">Відгуки</a>
+    
+  </nav>
+  
+</header>
+
+<main class="container main">
+  
+<section class="stack-lg">
+  <div class="card card-row">
+    <div>
+      <h1 class="h1">Конструктор вебквесту: <span class="c-indigo">Код під мікроскопом: як працюють алгоритми сортування</span></h1>
+      <p class="small muted">Заповніть вісім блоків за моделлю Б. Доджа. Панель праворуч показує, чого бракує.</p>
+      <div class="row xs mt"><span class="chip chip-indigo mono">INF-104</span><span class="status published">Опубліковано</span></div>
+    </div>
+    <div class="row">
+      <a class="btn btn-light" href="#"><i data-lucide="eye" class="ic"></i>Перегляд</a>
+      <button class="btn btn-light" type="submit" form="quest-form"><i data-lucide="save" class="ic"></i>Зберегти</button>
+      
+        <button class="btn btn-light" type="submit" form="unpublish-form">Зняти з публікації</button>
+      
+    </div>
+  </div>
+
+  <div class="builder">
+    <div class="stack-lg">
+      <form method="post" id="quest-form" class="stack-lg">
+        
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">1</span><i data-lucide="settings-2" class="ic c-indigo"></i>Паспорт вебквесту</h2>
+          <div class="field">
+  <label class="label" for="id_title">Назва</label>
+  
+  <input type="text" name="title" value="Код під мікроскопом: як працюють алгоритми сортування">
+  
+</div>
+
+          <div class="grid-2 gap-sm">
+            <div class="field">
+  <label class="label" for="id_topic">Тема програми</label>
+  
+  <input type="text" name="topic" value="Алгоритми та програмування. Алгоритми сортування">
+  
+</div>
+
+            <div class="field">
+  <label class="label" for="id_grade">Клас (рік навчання)</label>
+  
+  <input type="number" value="10">
+  
+</div>
+
+            <div class="field">
+  <label class="label" for="id_task_type">Тип завдання</label>
+  <p class="tip">Визначає характер діяльності учнів</p>
+  <select name="t"><option>Аналітичне завдання</option></select>
+  
+</div>
+
+            <div class="field">
+  <label class="label" for="id_duration">Тривалість, уроків</label>
+  
+  <input type="number" value="2">
+  
+</div>
+
+          </div>
+          <div class="field">
+  <label class="label" for="id_work_mode">Режим роботи</label>
+  
+  <select name="w"><option>Командний</option><option>Індивідуальний</option></select>
+  
+</div>
+
+          <div class="field"><span class="label"></span>
+            <div class="swatches"></div>
+          </div>
+          <div class="field"><span class="label"></span>
+            <div class="icon-pick"></div>
+            <p class="tip">Колір та іконка роблять картку вебквесту впізнаваною на головній сторінці учня. Якщо нічого не обрано, їх буде призначено автоматично.</p>
+          </div>
+          <div class="field"><span class="label">Призначено класам</span><div class="chips"><div><div><label><input type="checkbox" checked> 10-А</label></div><div><label><input type="checkbox" checked> 10-Б</label></div><div><label><input type="checkbox" > 11-А</label></div></div></div>
+            </div>
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">2</span><i data-lucide="book-open" class="ic c-indigo"></i>Вступ</h2>
+          <div class="field">
+  
+  <p class="tip">Опишіть автентичну ситуацію: хто учні, яку проблему вони розв&#x27;язують і чому це важливо.</p>
+  <textarea name="i" rows="4">До вашої команди ІТ-аналітиків звернулася шкільна бібліотека: електронний каталог книжок працює дедалі повільніше, особливо коли список треба впорядкувати за назвою чи роком видання.
+
+Ваше завдання — розібратися, як працюють алгоритми сортування «під мікроскопом», і порадити, що змінити.</textarea>
+  
+</div>
+
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">3</span><i data-lucide="target" class="ic c-indigo"></i>Завдання</h2>
+          <div class="field">
+  
+  <p class="tip">Сформулюйте кінцевий продукт. Завдання має вимагати аналізу, оцінювання чи творення, а не лише пошуку фактів.</p>
+  <textarea name="t" rows="4">Підготуйте технічний звіт для шкільної бібліотеки.</textarea>
+  
+</div>
+
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">4</span><i data-lucide="users" class="ic c-indigo"></i>Ролі в команді</h2>
+          <p class="tip">Щонайменше дві ролі з чіткими обов&#x27;язками.</p>
+          <input type="hidden" id="id_roles-TOTAL_FORMS" value="2">
+
+<div class="fs-rows stack-sm" id="roles-rows">
+  
+  <div class="fs-row cols-2">
+    
+    
+      
+        <div><input type="text" value="Програміст"></div>
+      
+    
+      
+        <div><input type="text" value="Пише та виправляє код"></div>
+      
+    
+      
+        <label class="trash" title="Видалити"><input type="checkbox"><i data-lucide="trash-2" class="ic"></i></label>
+      
+    
+  </div>
+  
+  <div class="fs-row cols-2">
+    
+    
+      
+        <div><input type="text" value="Аналітик"></div>
+      
+    
+      
+        <div><input type="text" value="Рахує порівняння"></div>
+      
+    
+      
+        <label class="trash" title="Видалити"><input type="checkbox"><i data-lucide="trash-2" class="ic"></i></label>
+      
+    
+  </div>
+  
+</div>
+<template id="roles-empty">
+  <div class="fs-row cols-2">
+    
+    
+      <div><input type="text" value=""></div>
+    
+      <div><input type="text" value=""></div>
+    
+      
+        <label class="trash" title="Видалити"><input type="checkbox"><i data-lucide="trash-2" class="ic"></i></label>
+      
+    
+  </div>
+</template>
+<button type="button" class="link-btn" data-add-form="roles">+ Додати роль</button>
+
+        </div>
+
+        <div class="card card-lg stack" id="stages">
+          <h2 class="block-title"><span class="num-badge">5</span><i data-lucide="list-checks" class="ic c-indigo"></i>Процес: етапи</h2>
+          
+            <div class="stack-sm">
+            
+              <div class="stage-row">
+                <span class="row">
+                  <span class="num-badge">1</span>
+                  <a class="bold small" href="#">Скільки порівнянь?</a>
+                  <span class="chip chip-white">Тест із вибором відповіді</span>
+                  
+                </span>
+                <span class="row">
+                  <span class="xs bold">10 балів</span>
+                  
+                  <a class="icon-btn" href="#" title="Редагувати"><i data-lucide="pencil" class="ic"></i></a>
+                  <button class="icon-btn danger" type="submit" form="del-1" data-confirm title="Видалити"><i data-lucide="trash-2" class="ic"></i></button>
+                </span>
+              </div>
+            
+              <div class="stage-row">
+                <span class="row">
+                  <span class="num-badge">2</span>
+                  <a class="bold small" href="#">Сортування бульбашкою</a>
+                  <span class="chip chip-white">Задача з Python</span>
+                  <span class="xs muted">3 тестів</span>
+                </span>
+                <span class="row">
+                  <span class="xs bold">20 балів</span>
+                  <button class="icon-btn" type="submit" form="up-2" title="↑"><i data-lucide="arrow-up" class="ic"></i></button>
+                  <a class="icon-btn" href="#" title="Редагувати"><i data-lucide="pencil" class="ic"></i></a>
+                  <button class="icon-btn danger" type="submit" form="del-2" data-confirm title="Видалити"><i data-lucide="trash-2" class="ic"></i></button>
+                </span>
+              </div>
+            
+              <div class="stage-row">
+                <span class="row">
+                  <span class="num-badge">3</span>
+                  <a class="bold small" href="#">Технічний звіт</a>
+                  <span class="chip chip-white">Відкрита відповідь</span>
+                  
+                </span>
+                <span class="row">
+                  <span class="xs bold">30 балів</span>
+                  <button class="icon-btn" type="submit" form="up-3" title="↑"><i data-lucide="arrow-up" class="ic"></i></button>
+                  <a class="icon-btn" href="#" title="Редагувати"><i data-lucide="pencil" class="ic"></i></a>
+                  <button class="icon-btn danger" type="submit" form="del-3" data-confirm title="Видалити"><i data-lucide="trash-2" class="ic"></i></button>
+                </span>
+              </div>
+            
+            </div>
+            <div class="dashed-box stack-sm">
+              <div class="bold small c-indigo-dark">Додати етап</div>
+              <div class="grid-new-stage">
+                <input type="text" name="title" form="new-stage" placeholder="Назва етапу">
+                <select name="kind" form="new-stage">
+                  <option value="code">Задача з Python (автоперевірка)</option>
+                  <option value="quiz">Тест з вибором відповіді</option>
+                  <option value="open">Відкрита відповідь / продукт</option>
+                </select>
+              </div>
+              <div><button class="btn btn-primary btn-sm" type="submit" form="new-stage">+ Додати етап</button></div>
+            </div>
+          
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">6</span><i data-lucide="link" class="ic c-indigo"></i>Інформаційні ресурси</h2>
+          <p class="tip">Щонайменше два перевірені джерела, з якими працюватимуть учні.</p>
+          <input type="hidden" id="id_resources-TOTAL_FORMS" value="2">
+
+<div class="fs-rows stack-sm" id="resources-rows">
+  
+  <div class="fs-row cols-3">
+    
+    
+      
+        <div><input type="text" value="Документація Python"></div>
+      
+    
+      
+        <div><input type="text" value="https://docs.python.org/3/howto/sorting.html"></div>
+      
+    
+      
+        <div><input type="text" value="Сортування"></div>
+      
+    
+      
+        <label class="trash" title="Видалити"><input type="checkbox"><i data-lucide="trash-2" class="ic"></i></label>
+      
+    
+  </div>
+  
+  <div class="fs-row cols-3">
+    
+    
+      
+        <div><input type="text" value="VisuAlgo"></div>
+      
+    
+      
+        <div><input type="text" value="https://visualgo.net/en/sorting"></div>
+      
+    
+      
+        <div><input type="text" value="Візуалізація"></div>
+      
+    
+      
+        <label class="trash" title="Видалити"><input type="checkbox"><i data-lucide="trash-2" class="ic"></i></label>
+      
+    
+  </div>
+  
+</div>
+<template id="resources-empty">
+  <div class="fs-row cols-3">
+    
+    
+      <div><input type="text" value=""></div>
+    
+      <div><input type="text" value=""></div>
+    
+      <div><input type="text" value=""></div>
+    
+      
+        <label class="trash" title="Видалити"><input type="checkbox"><i data-lucide="trash-2" class="ic"></i></label>
+      
+    
+  </div>
+</template>
+<button type="button" class="link-btn" data-add-form="resources">+ Додати ресурс</button>
+
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">7</span><i data-lucide="clipboard-check" class="ic c-indigo"></i>Рубрика оцінювання</h2>
+          <p class="tip">Критерії з балами; разом з автоматичними балами вони переводяться у 12-бальну шкалу.</p>
+          <input type="hidden" id="id_criteria-TOTAL_FORMS" value="2">
+
+<div class="fs-rows stack-sm" id="criteria-rows">
+  
+  <div class="fs-row cols-3">
+    
+    
+      
+        <div><input type="text" value="Коректність коду"></div>
+      
+    
+      
+        <div><input type="text" value="3 — правильні функції"></div>
+      
+    
+      
+        <div><input type="text" value="3"></div>
+      
+    
+      
+        <label class="trash" title="Видалити"><input type="checkbox"><i data-lucide="trash-2" class="ic"></i></label>
+      
+    
+  </div>
+  
+  <div class="fs-row cols-3">
+    
+    
+      
+        <div><input type="text" value="Якість звіту"></div>
+      
+    
+      
+        <div><input type="text" value=""></div>
+      
+    
+      
+        <div><input type="text" value="3"></div>
+      
+    
+      
+        <label class="trash" title="Видалити"><input type="checkbox"><i data-lucide="trash-2" class="ic"></i></label>
+      
+    
+  </div>
+  
+</div>
+<template id="criteria-empty">
+  <div class="fs-row cols-3">
+    
+    
+      <div><input type="text" value=""></div>
+    
+      <div><input type="text" value=""></div>
+    
+      <div><input type="text" value=""></div>
+    
+      
+        <label class="trash" title="Видалити"><input type="checkbox"><i data-lucide="trash-2" class="ic"></i></label>
+      
+    
+  </div>
+</template>
+<button type="button" class="link-btn" data-add-form="criteria">+ Додати критерій</button>
+
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">8</span><i data-lucide="flag" class="ic c-indigo"></i>Висновок і рефлексія</h2>
+          <div class="field">
+  <label class="label" for="id_conclusion">Висновок</label>
+  <p class="tip">Підсумуйте, чого навчилися учні, і запропонуйте напрями подальшого дослідження.</p>
+  <textarea name="c" rows="3">Ви дослідили...</textarea>
+  
+</div>
+
+          <div class="field">
+  <label class="label" for="id_rq">Питання для рефлексії (кожне з нового рядка)</label>
+  
+  <textarea name="rq" rows="3">Чого нового ви дізналися?
+Що варто покращити?</textarea>
+  
+</div>
+
+          <div class="field">
+  <label class="label" for="id_tp">Сторінка вчителя</label>
+  
+  <textarea name="tp" rows="3">10 клас, 2 уроки</textarea>
+  
+</div>
+
+        </div>
+
+        <div class="sticky-save">
+          <button class="btn btn-light" type="submit"><i data-lucide="save" class="ic"></i>Зберегти</button>
+          
+        </div>
+      </form>
+
+      
+        <form method="post" action="#" id="new-stage" hidden></form>
+        <form method="post" action="#" id="unpublish-form" hidden></form>
+        
+          <form method="post" action="#" id="del-1" hidden></form>
+          <form method="post" action="#" id="up-1" hidden></form>
+        
+          <form method="post" action="#" id="del-2" hidden></form>
+          <form method="post" action="#" id="up-2" hidden></form>
+        
+          <form method="post" action="#" id="del-3" hidden></form>
+          <form method="post" action="#" id="up-3" hidden></form>
+        
+      
+    </div>
+
+    <aside class="builder-side stack">
+      <div class="card card-lg stack-sm">
+        <h3 class="h3">Відповідність моделі Б. Доджа</h3>
+        
+          <div class="check ok"><span>✓</span><span>Є назва</span></div>
+        
+          <div class="check ok"><span>✓</span><span>Є вступ</span></div>
+        
+          <div class="check ok"><span>✓</span><span>Є завдання</span></div>
+        
+          <div class="check ok"><span>✓</span><span>Щонайменше дві ролі</span></div>
+        
+          <div class="check ok"><span>✓</span><span>Щонайменше два етапи</span></div>
+        
+          <div class="check ok"><span>✓</span><span>Є етап із програмуванням (з тестами)</span></div>
+        
+          <div class="check ok"><span>✓</span><span>Щонайменше два ресурси</span></div>
+        
+          <div class="check ok"><span>✓</span><span>Щонайменше два критерії рубрики</span></div>
+        
+          <div class="check "><span>○</span><span>Є висновок</span></div>
+        
+          <div class="check ok"><span>✓</span><span>Призначено класу</span></div>
+        
+          <div class="check ok"><span>✓</span><span>Етапам призначено бали</span></div>
+        
+        <div class="small muted pt">Готовність: <b>91%</b></div>
+        <div class="progress"><span style="width: 91%"></span></div>
+        
+      </div>
+      <div class="tip-card"><b>Порада.</b> Для інформатики найкраще підходять аналітичні, проєктувальні, наукові та оцінювальні завдання: вони відтворюють етапи розроблення програмного забезпечення.</div>
+      
+      <form method="post" action="#">
+        <button class="link-btn danger" type="submit" data-confirm><i data-lucide="trash-2" class="ic"></i>Видалити вебквест</button>
+      </form>
+      
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-in">
+    <span><b>ІнфоКвест</b> • навчальна платформа вебквестів з інформатики</span>
+    <span>Модель вебквесту Б. Доджа • Python • Django</span>
+  </div>
+</footer>
+
+<div id="toasts" class="toasts">
+  
+</div>
+
+
+
+
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/app.js"
+        data-running="Завантаження Python у браузері…" data-no-output="(програма нічого не вивела)"
+        data-confirm-text="Видалити безповоротно?" data-copied="Код скопійовано"></script>
+
+</body>
+</html>

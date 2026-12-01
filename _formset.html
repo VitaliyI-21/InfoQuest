@@ -1,0 +1,27 @@
+{{ fs.management_form }}
+{% for e in fs.non_form_errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+<div class="fs-rows stack-sm" id="{{ fs.prefix }}-rows">
+  {% for f in fs %}
+  <div class="fs-row cols-{{ cols }}">
+    {% for h in f.hidden_fields %}{{ h }}{% endfor %}
+    {% for field in f.visible_fields %}
+      {% if field.name == 'DELETE' %}
+        <label class="trash" title="{{ t.delete }}">{{ field }}<i data-lucide="trash-2" class="ic"></i></label>
+      {% else %}
+        <div>{{ field }}{% for e in field.errors %}<span class="field-error">{{ e }}</span>{% endfor %}</div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+<template id="{{ fs.prefix }}-empty">
+  <div class="fs-row cols-{{ cols }}">
+    {% for h in fs.empty_form.hidden_fields %}{{ h }}{% endfor %}
+    {% for field in fs.empty_form.visible_fields %}
+      {% if field.name == 'DELETE' %}
+        <label class="trash" title="{{ t.delete }}">{{ field }}<i data-lucide="trash-2" class="ic"></i></label>
+      {% else %}<div>{{ field }}</div>{% endif %}
+    {% endfor %}
+  </div>
+</template>
+<button type="button" class="link-btn" data-add-form="{{ fs.prefix }}">+ {{ add_label }}</button>

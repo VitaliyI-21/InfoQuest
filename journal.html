@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.journal_title }} — {{ quest.title }}{% endblock %}
+{% block content %}
+<section class="stack-lg">
+  <div class="card card-row">
+    <div>
+      <h1 class="h1">{{ t.journal_title }}</h1>
+      <p class="small muted">{{ t.journal_hint }}</p>
+    </div>
+    <form method="get" class="row" id="journal-filter">
+      <select data-nav-select>
+        {% for q in quests %}<option value="{% url 'journal' q.pk %}" {% if q.pk == quest.pk %}selected{% endif %}>{{ q.title }}</option>{% endfor %}
+      </select>
+      <select name="class" onchange="this.form.submit()">
+        <option value="">{{ t.all_classes }}</option>
+        {% for c in classes %}<option value="{{ c.pk }}" {% if class_id == c.pk|stringformat:'s' %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+      <a class="btn btn-light btn-sm" href="{% url 'journal_csv' quest.pk %}{% if class_id %}?class={{ class_id }}{% endif %}"><i data-lucide="download" class="ic"></i>{{ t.export_csv }}</a>
+    </form>
+  </div>
+
+  <form method="post" class="stack">{% csrf_token %}
+    <input type="hidden" name="class" value="{{ class_id }}">
+    <div class="card no-pad scroll-x">
+      <table class="table journal">
+        <thead>
+          <tr>
+            <th>{{ t.team_members_roles }}</th>
+            {% for s in stages %}<th class="num" title="{{ s.title }}">Е{{ forloop.counter }}<div class="sub">/{{ s.points }}</div></th>{% endfor %}
+            {% for c in criteria %}<th class="num" title="{{ c.name }}">К{{ forloop.counter }}<div class="sub">/{{ c.max_points }}</div></th>{% endfor %}
+            <th class="num">{{ t.points }}</th>
+            <th class="num">{{ t.grade }}</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+          <tr>
+            <td><div class="bold small">{{ row.team.name }}{% if not class_id and row.team.school_class %} <span class="xs muted">{{ row.team.school_class }}</span>{% endif %}</div>
+                <div class="xs muted">{% for m in row.members %}{{ m.student.display_name }}{% if m.role %} ({{ m.role.name }}){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</div></td>
+            {% for c in row.cells %}
+            <td class="num">
+              {% if not c.attempted %}<span class="faint">—</span>
+              {% elif c.stage.kind == 'open' %}
+                <input class="score" type="number" min="0" max="{{ c.stage.points }}" name="s_{{ row.team.pk }}_{{ c.stage.pk }}"
+                       value="{% if c.last.details.graded %}{{ c.last.score }}{% endif %}">
+                <details class="answer"><summary>{{ t.view_answer }}</summary><div class="answer-text">{{ c.last.answer|linebreaksbr|urlize }}</div></details>
+              {% else %}<span class="c-emerald bold">{{ c.best }}</span>{% endif %}
+            </td>
+            {% endfor %}
+            {% for c, v in row.rubric_cells %}
+            <td class="num"><input class="score" type="number" min="0" max="{{ c.max_points }}" name="r_{{ row.team.pk }}_{{ c.pk }}" value="{% if v is not None %}{{ v }}{% endif %}"></td>
+            {% endfor %}
+            <td class="num bold">{{ row.summary.auto|add:row.summary.rubric }}/{{ row.summary.auto_max|add:row.summary.rubric_max }}</td>
+            <td class="num">{% if row.summary.grade %}<span class="grade-chip">{{ row.summary.grade }}</span>{% else %}<span class="faint">—</span>{% endif %}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="99" class="muted pad">{{ t.no_teams }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if rows %}<div><button class="btn btn-primary" type="submit"><i data-lucide="save" class="ic"></i>{{ t.save_rubric }}</button></div>{% endif %}
+  </form>
+
+  <div class="xs muted legend">
+    {% for s in stages %}<div>Е{{ forloop.counter }} — {{ s.title }} ({% if s.kind == 'code' %}{{ t.legend_code }}{% elif s.kind == 'quiz' %}{{ t.legend_quiz }}{% else %}{{ t.legend_open }}{% endif %})</div>{% endfor %}
+    {% for c in criteria %}<div>К{{ forloop.counter }} — {{ c.name }}</div>{% endfor %}
+    <div class="mt">{{ t.grade_formula }}</div>
+  </div>
+
+  {% if without_team %}
+  <div class="card">
+    <h3 class="h3">{{ t.without_team }}</h3>
+    <p class="small">{% for s in without_team %}{{ s.display_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
