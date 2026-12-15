@@ -779,7 +779,8 @@
 
   function journal(u, id, query) {
     const quests = teacherQuests(u);
-    const q = id ? questById(id) : quests[0];
+    // Без вибору відкриваємо вебквест, у якому найбільше команд (там є що оцінювати)
+    const q = id ? questById(id) : quests.slice().sort(function (a, b) { return teamsOf(b).length - teamsOf(a).length; })[0];
     if (!q) return { nav: "journal", title: t("journal_title"), html: '<p class="muted">' + esc(t("empty")) + "</p>" };
     if (!canEdit(u, q)) return null;
     let classId = query.class != null ? query.class : (q.classIds[0] ? String(q.classIds[0]) : "");

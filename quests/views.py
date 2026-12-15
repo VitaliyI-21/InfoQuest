@@ -478,7 +478,8 @@ def _journal_rows(quest, class_id):
 
 @teacher_required
 def journal_home(request):
-    quest = _teacher_quests_qs(request.user).first()
+    # Відкриваємо вебквест, у якому найбільше команд (там є що оцінювати)
+    quest = _teacher_quests_qs(request.user).annotate(n_teams=Count("teams")).order_by("-n_teams", "-updated").first()
     if quest is None:
         return redirect("teacher_quests")
     return redirect("journal", pk=quest.pk)
