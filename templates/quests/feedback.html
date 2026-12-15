@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.feedback_list_title }} — {{ t.app_name }}{% endblock %}
+{% block content %}
+<section class="stack-lg">
+  <h1 class="h1">{{ t.feedback_list_title }}</h1>
+  <div class="grid-2">
+    {% for b in blocks %}
+    <div class="card card-lg stack-sm">
+      <div class="row-between"><h3 class="h3">{{ b.quest.title }}</h3><span class="c-amber bold nowrap">★ {% if b.quest.avg %}{{ b.quest.avg|floatformat:1 }}{% else %}—{% endif %}</span></div>
+      <div class="xs muted">{{ t.avg_rating }}: {% if b.quest.avg %}{{ b.quest.avg|floatformat:1 }}{% else %}—{% endif %} • {{ t.feedback_count }}: {{ b.quest.n }}</div>
+      {% for f in b.items %}
+        <div class="fb-item">
+          <div class="row-between xs bold"><span>{{ f.student.display_name }}{% if f.student.school_class %} ({{ f.student.school_class }}){% endif %}</span>
+            <span class="c-amber">{% for i in "12345" %}{% if forloop.counter <= f.rating %}★{% endif %}{% endfor %}</span></div>
+          {% if f.text %}<p class="small">{{ f.text|linebreaksbr }}</p>{% endif %}
+          {% if f.answers %}
+            <details class="xs"><summary class="muted">{{ t.reflection }}</summary>
+              {% for a in f.answers %}{% if a %}<p>• {{ a }}</p>{% endif %}{% endfor %}
+            </details>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p class="small muted">{{ t.no_feedback }}</p>
+      {% endfor %}
+    </div>
+    {% empty %}
+    <p class="muted">{{ t.empty }}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

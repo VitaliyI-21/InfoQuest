@@ -1,0 +1,4 @@
+Django>=5.0,<6.0
+tzdata>=2024.1
+# Для роботи з PostgreSQL замість SQLite розкоментуйте рядок нижче:
+# psycopg[binary]>=3.1

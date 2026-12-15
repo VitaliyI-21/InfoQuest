@@ -1,0 +1,96 @@
+{% load static %}<!DOCTYPE html>
+<html lang="{% if lang == 'en' %}en{% else %}uk{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t.app_name }} — {{ t.tagline }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/infoquest-icon.svg' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="brand" href="{% url 'home' %}">
+      <img class="brand-logo" src="{% static 'img/infoquest-icon.svg' %}" alt="" width="44" height="44">
+      <span>
+        <span class="brand-name">{{ t.app_name|slice:":4" }}<b>{{ t.app_name|slice:"4:" }}</b></span>
+        <span class="brand-tag">{{ t.tagline }}</span>
+      </span>
+    </a>
+
+    {% if user.is_authenticated %}
+    <nav class="nav-pills">
+      {% if user.is_teacher %}
+        <a href="{% url 'teacher_quests' %}" class="{% if nav == 'tquests' %}active{% endif %}"><i data-lucide="layout-grid" class="ic"></i>{{ t.nav_tquests }}</a>
+        <a href="{% url 'quest_create' %}" class="{% if nav == 'builder' %}active{% endif %}"><i data-lucide="pencil-ruler" class="ic"></i>{{ t.nav_builder }}</a>
+        <a href="{% url 'journal_home' %}" class="{% if nav == 'journal' %}active{% endif %}"><i data-lucide="table" class="ic"></i>{{ t.nav_journal }}</a>
+        <a href="{% url 'feedback_overview' %}" class="{% if nav == 'feedback' %}active{% endif %}"><i data-lucide="message-square" class="ic"></i>{{ t.nav_feedback }}</a>
+      {% else %}
+        <a href="{% url 'student_home' %}" class="{% if nav == 'home' %}active{% endif %}"><i data-lucide="compass" class="ic"></i>{{ t.nav_home }}</a>
+        <a href="{% url 'my_results' %}" class="{% if nav == 'results' %}active{% endif %}"><i data-lucide="trophy" class="ic"></i>{{ t.results }}</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    <div class="topbar-right">
+      <div class="seg">
+        <a href="{% url 'set_lang' 'uk' %}" class="{% if lang == 'uk' %}on{% endif %}">UA</a>
+        <a href="{% url 'set_lang' 'en' %}" class="{% if lang == 'en' %}on{% endif %}">EN</a>
+      </div>
+      {% if user.is_authenticated %}
+        <span class="role-chip {% if user.is_teacher %}teacher{% else %}student{% endif %}">
+          {% if user.is_teacher %}{{ t.teacher }}{% else %}{{ t.student }}{% endif %}
+        </span>
+        <span class="who">{{ user.display_name }}</span>
+        {% if user.is_staff %}<a class="icon-btn" href="{% url 'admin:index' %}" title="{{ t.admin }}"><i data-lucide="settings" class="ic"></i></a>{% endif %}
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+          <button class="icon-btn" type="submit" title="{{ t.logout }}"><i data-lucide="log-out" class="ic"></i></button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+  {% if user.is_authenticated %}
+  <nav class="container m-nav">
+    {% if user.is_teacher %}
+      <a href="{% url 'teacher_quests' %}" class="{% if nav == 'tquests' %}active{% endif %}">{{ t.nav_tquests }}</a>
+      <a href="{% url 'quest_create' %}" class="{% if nav == 'builder' %}active{% endif %}">{{ t.nav_builder }}</a>
+      <a href="{% url 'journal_home' %}" class="{% if nav == 'journal' %}active{% endif %}">{{ t.nav_journal }}</a>
+      <a href="{% url 'feedback_overview' %}" class="{% if nav == 'feedback' %}active{% endif %}">{{ t.nav_feedback }}</a>
+    {% else %}
+      <a href="{% url 'student_home' %}" class="{% if nav == 'home' %}active{% endif %}">{{ t.nav_home }}</a>
+      <a href="{% url 'my_results' %}" class="{% if nav == 'results' %}active{% endif %}">{{ t.results }}</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+</header>
+
+<main class="container main">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container footer-in">
+    <span><b>{{ t.app_name }}</b> • {{ t.footer }}</span>
+    <span>{{ t.footer_right }}</span>
+  </div>
+</footer>
+
+<div id="toasts" class="toasts">
+  {% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}
+</div>
+
+{% block modal %}{% endblock %}
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="{% static 'js/app.js' %}"
+        data-running="{{ t.running }}" data-no-output="{{ t.no_output }}"
+        data-confirm-text="{{ t.confirm_delete }}" data-copied="{{ t.copied }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

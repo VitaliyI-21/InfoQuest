@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.builder_title }} — {{ t.app_name }}{% endblock %}
+{% block content %}
+<section class="stack-lg">
+  <div class="card card-row">
+    <div>
+      <h1 class="h1">{{ t.builder_title }}{% if quest.pk %}: <span class="c-indigo">{{ quest.title }}</span>{% endif %}</h1>
+      <p class="small muted">{{ t.builder_hint }}</p>
+      {% if quest.pk %}<div class="row xs mt"><span class="chip chip-indigo mono">{{ quest.access_code }}</span><span class="status {{ quest.status }}">{{ quest.get_status_display }}</span></div>{% endif %}
+    </div>
+    <div class="row">
+      {% if quest.pk %}<a class="btn btn-light" href="{% url 'quest_section' quest.pk 'intro' %}"><i data-lucide="eye" class="ic"></i>{{ t.preview }}</a>{% endif %}
+      <button class="btn btn-light" type="submit" form="quest-form"><i data-lucide="save" class="ic"></i>{{ t.save }}</button>
+      {% if quest.is_published %}
+        <button class="btn btn-light" type="submit" form="unpublish-form">{{ t.unpublish }}</button>
+      {% else %}
+        <button class="btn btn-gradient" type="submit" form="quest-form" name="then" value="publish" {% if quest.pk and not can_publish %}disabled title="{{ t.publish_blocked }}"{% endif %}><i data-lucide="send" class="ic"></i>{{ t.publish }}</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="builder">
+    <div class="stack-lg">
+      <form method="post" id="quest-form" class="stack-lg">{% csrf_token %}
+        {% for e in form.non_field_errors %}<div class="alert error">{{ e }}</div>{% endfor %}
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">1</span><i data-lucide="settings-2" class="ic c-indigo"></i>{{ t.b_passport }}</h2>
+          {% include 'quests/_field.html' with field=form.title %}
+          <div class="grid-2 gap-sm">
+            {% include 'quests/_field.html' with field=form.topic %}
+            {% include 'quests/_field.html' with field=form.grade %}
+            {% include 'quests/_field.html' with field=form.task_type tip=t.tip_task_type %}
+            {% include 'quests/_field.html' with field=form.duration %}
+          </div>
+          {% include 'quests/_field.html' with field=form.work_mode %}
+          <div class="field"><span class="label">{{ form.cover.label }}</span>
+            <div class="swatches">{% for r in form.cover %}<label class="swatch cv-{{ r.data.value|default:'auto' }}" title="{{ r.choice_label }}">{{ r.tag }}<span>{% if not r.data.value %}{{ t.auto }}{% endif %}</span></label>{% endfor %}</div>
+          </div>
+          <div class="field"><span class="label">{{ form.icon.label }}</span>
+            <div class="icon-pick">{% for r in form.icon %}<label title="{{ r.choice_label }}">{{ r.tag }}<span>{% if r.data.value %}<i data-lucide="{{ r.data.value }}" class="ic-md"></i>{% else %}{{ t.auto }}{% endif %}</span></label>{% endfor %}</div>
+            <p class="tip">{{ t.tip_cover }}</p>
+          </div>
+          <div class="field"><span class="label">{{ form.classes.label }}</span><div class="chips">{{ form.classes }}</div>
+            {% for e in form.classes.errors %}<span class="field-error">{{ e }}</span>{% endfor %}</div>
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">2</span><i data-lucide="book-open" class="ic c-indigo"></i>{{ t.b_intro }}</h2>
+          {% include 'quests/_field.html' with field=form.intro tip=t.tip_intro nolabel=True %}
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">3</span><i data-lucide="target" class="ic c-indigo"></i>{{ t.b_task }}</h2>
+          {% include 'quests/_field.html' with field=form.task tip=t.tip_task nolabel=True %}
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">4</span><i data-lucide="users" class="ic c-indigo"></i>{{ t.b_roles }}</h2>
+          <p class="tip">{{ t.tip_roles }}</p>
+          {% include 'quests/_formset.html' with fs=formsets.roles cols=2 add_label=t.add_role %}
+        </div>
+
+        <div class="card card-lg stack" id="stages">
+          <h2 class="block-title"><span class="num-badge">5</span><i data-lucide="list-checks" class="ic c-indigo"></i>{{ t.b_process }}</h2>
+          {% if quest.pk %}
+            <div class="stack-sm">
+            {% for s in stages %}
+              <div class="stage-row">
+                <span class="row">
+                  <span class="num-badge">{{ forloop.counter }}</span>
+                  <a class="bold small" href="{% url 'stage_edit' quest.pk s.pk %}">{{ s.title }}</a>
+                  <span class="chip chip-white">{{ s.get_kind_display }}</span>
+                  {% if s.kind == 'code' %}<span class="xs muted">{{ s.tests.count }} {{ t.tests_n }}</span>{% endif %}
+                </span>
+                <span class="row">
+                  <span class="xs bold">{{ s.points }} {{ t.points }}</span>
+                  {% if not forloop.first %}<button class="icon-btn" type="submit" form="up-{{ s.pk }}" title="↑"><i data-lucide="arrow-up" class="ic"></i></button>{% endif %}
+                  <a class="icon-btn" href="{% url 'stage_edit' quest.pk s.pk %}" title="{{ t.edit }}"><i data-lucide="pencil" class="ic"></i></a>
+                  <button class="icon-btn danger" type="submit" form="del-{{ s.pk }}" data-confirm title="{{ t.delete }}"><i data-lucide="trash-2" class="ic"></i></button>
+                </span>
+              </div>
+            {% empty %}
+              <p class="small muted">{{ t.add_stages_below }}</p>
+            {% endfor %}
+            </div>
+            <div class="dashed-box stack-sm">
+              <div class="bold small c-indigo-dark">{{ t.add_stage }}</div>
+              <div class="grid-new-stage">
+                <input type="text" name="title" form="new-stage" placeholder="{{ t.stage_name }}">
+                <select name="kind" form="new-stage">
+                  <option value="code">{{ t.kind_code }}</option>
+                  <option value="quiz">{{ t.kind_quiz }}</option>
+                  <option value="open">{{ t.kind_open }}</option>
+                </select>
+              </div>
+              <div><button class="btn btn-primary btn-sm" type="submit" form="new-stage">+ {{ t.add_stage }}</button></div>
+            </div>
+          {% else %}
+            <p class="small muted">{{ t.save_first }}</p>
+          {% endif %}
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">6</span><i data-lucide="link" class="ic c-indigo"></i>{{ t.b_resources }}</h2>
+          <p class="tip">{{ t.tip_resources }}</p>
+          {% include 'quests/_formset.html' with fs=formsets.resources cols=3 add_label=t.add_resource %}
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">7</span><i data-lucide="clipboard-check" class="ic c-indigo"></i>{{ t.b_rubric }}</h2>
+          <p class="tip">{{ t.tip_rubric }}</p>
+          {% include 'quests/_formset.html' with fs=formsets.criteria cols=3 add_label=t.add_criterion %}
+        </div>
+
+        <div class="card card-lg stack">
+          <h2 class="block-title"><span class="num-badge">8</span><i data-lucide="flag" class="ic c-indigo"></i>{{ t.b_conclusion }}</h2>
+          {% include 'quests/_field.html' with field=form.conclusion tip=t.tip_conclusion %}
+          {% include 'quests/_field.html' with field=form.reflection_questions %}
+          {% include 'quests/_field.html' with field=form.teacher_page %}
+        </div>
+
+        <div class="sticky-save">
+          <button class="btn btn-light" type="submit"><i data-lucide="save" class="ic"></i>{{ t.save }}</button>
+          {% if not quest.is_published %}<button class="btn btn-gradient" type="submit" name="then" value="publish" {% if quest.pk and not can_publish %}disabled{% endif %}><i data-lucide="send" class="ic"></i>{{ t.publish }}</button>{% endif %}
+        </div>
+      </form>
+
+      {% if quest.pk %}
+        <form method="post" action="{% url 'stage_quick_add' quest.pk %}" id="new-stage" hidden>{% csrf_token %}</form>
+        <form method="post" action="{% url 'quest_publish' quest.pk %}" id="unpublish-form" hidden>{% csrf_token %}</form>
+        {% for s in stages %}
+          <form method="post" action="{% url 'stage_delete' quest.pk s.pk %}" id="del-{{ s.pk }}" hidden>{% csrf_token %}</form>
+          <form method="post" action="{% url 'stage_move' quest.pk s.pk %}" id="up-{{ s.pk }}" hidden>{% csrf_token %}</form>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <aside class="builder-side stack">
+      <div class="card card-lg stack-sm">
+        <h3 class="h3">{{ t.checklist_title }}</h3>
+        {% for key, label, ok in checklist %}
+          <div class="check {% if ok %}ok{% endif %}"><span>{% if ok %}✓{% else %}○{% endif %}</span><span>{{ label }}</span></div>
+        {% endfor %}
+        <div class="small muted pt">{{ t.readiness }}: <b>{{ readiness }}%</b></div>
+        <div class="progress"><span style="width: {{ readiness }}%"></span></div>
+        {% if quest.pk and not can_publish %}<p class="xs muted">{{ t.publish_blocked }}</p>{% endif %}
+      </div>
+      <div class="tip-card"><b>{{ t.tip_title }}</b> {{ t.tip_text }}</div>
+      {% if quest.pk %}
+      <form method="post" action="{% url 'quest_delete' quest.pk %}">{% csrf_token %}
+        <button class="link-btn danger" type="submit" data-confirm><i data-lucide="trash-2" class="ic"></i>{{ t.delete_quest }}</button>
+      </form>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block modal %}
+{% if published_modal %}
+<div class="modal-backdrop" data-modal>
+  <div class="modal">
+    <div class="row-between">
+      <span class="chip chip-teal"><i data-lucide="radio" class="ic-sm"></i>{{ t.published }}</span>
+      <button class="icon-btn" type="button" data-close-modal><i data-lucide="x" class="ic"></i></button>
+    </div>
+    <h3 class="h2">{{ published_modal.title }}</h3>
+    <p class="small muted">{{ t.publish_hint }}</p>
+    <div class="code-box">
+      <div class="label upper">{{ t.access_code }}</div>
+      <div class="row center">
+        <span class="code-big" id="access-code">{{ published_modal.access_code }}</span>
+        <button class="icon-btn indigo" type="button" data-copy="#access-code"><i data-lucide="copy" class="ic-md"></i></button>
+      </div>
+      <div class="xs muted">{{ t.classes }}: {% for c in published_modal.classes.all %}{{ c }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</div>
+    </div>
+    <div class="row">
+      <a class="btn btn-primary grow" href="{% url 'quest_section' published_modal.pk 'intro' %}"><i data-lucide="eye" class="ic"></i>{{ t.preview_as_student }}</a>
+      <button class="btn btn-light" type="button" data-close-modal>{{ t.close }}</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

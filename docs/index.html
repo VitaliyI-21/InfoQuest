@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ІнфоКвест — платформа вебквестів з інформатики</title>
+  <meta name="description" content="ІнфоКвест — навчальна платформа для організації вебквестів з інформатики (статична версія, працює без сервера).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/infoquest-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* доповнення для статичної версії */
+    button.trash { background: none; border: 0; cursor: pointer; color: inherit; padding: 6px; }
+    .chips label { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; }
+    label.btn input[type=file] { display: none; }
+  </style>
+</head>
+<body>
+<header class="topbar" id="header"></header>
+<main class="container main" id="main">
+  <noscript>Для роботи ІнфоКвест потрібно увімкнути JavaScript.</noscript>
+</main>
+<footer class="footer"><div class="container footer-in" id="footer"></div></footer>
+<div id="toasts" class="toasts"></div>
+<div id="modal"></div>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/spa.js"></script>
+</body>
+</html>

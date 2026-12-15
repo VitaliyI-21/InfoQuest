@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="stack-lg">
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="stack">
+        <div class="chip-light">{{ user.display_name }}{% if user.school_class %} • {{ user.school_class }}{% endif %}</div>
+        <h1>{{ t.hero_title }}</h1>
+        <p>{{ t.hero_text }}</p>
+        <form method="post" class="join-form">{% csrf_token %}
+          <input type="text" name="code" maxlength="12" placeholder="{{ t.code_placeholder }}" required>
+          <button type="submit">{{ t.join }}</button>
+        </form>
+      </div>
+      <div class="hero-side">
+        <div class="hero-side-title">{{ t.structure_title }}</div>
+        {% for s in dodge_sections %}<div class="hero-step"><span>{{ forloop.counter }}</span>{{ s }}</div>{% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2 class="h2">{{ t.assigned }}{% if user.school_class %} ({{ user.school_class }}){% endif %}</h2>
+    <div class="grid-2">
+      {% for c in cards %}
+      <article class="quest-card cv-{{ c.quest.cover_theme }}">
+        <div class="quest-card-head">
+          <i data-lucide="{{ c.quest.cover_icon }}" class="qc-watermark"></i>
+          <div class="row-between">
+            <span class="qc-icon"><i data-lucide="{{ c.quest.cover_icon }}" class="ic-lg"></i></span>
+            <span class="chip-glass small bold">{{ c.quest.grade }} {{ t.grade_short }}</span>
+          </div>
+          <span class="qc-type">{{ c.quest.get_task_type_display }}</span>
+          <h3>{{ c.quest.title }}</h3>
+          {% if c.quest.topic %}<p>{{ c.quest.topic }}</p>{% endif %}
+        </div>
+        <div class="quest-card-body">
+          <div class="meta">
+            <span><i data-lucide="users" class="ic qc-c"></i>{{ c.quest.get_work_mode_display }}</span>
+            <span><i data-lucide="map-pin" class="ic qc-c"></i>{{ c.summary.total }} {{ t.stages_word }}</span>
+            <span><i data-lucide="clock" class="ic qc-c"></i>{{ c.quest.duration }} {{ t.lessons }}</span>
+            <span class="mono">{{ c.quest.access_code }}</span>
+          </div>
+          <div>
+            <div class="row-between small bold"><span>{{ c.summary.done }} / {{ c.summary.total }}</span><span class="qc-c">{{ c.summary.percent }}%</span></div>
+            <div class="progress"><span style="width: {{ c.summary.percent }}%"></span></div>
+          </div>
+          <a class="btn qc-btn btn-block" href="{% url 'quest_section' c.quest.pk 'intro' %}">{% if c.summary.done %}{{ t.continue }}{% else %}{{ t.start }}{% endif %}<i data-lucide="arrow-right" class="ic"></i></a>
+        </div>
+      </article>
+      {% empty %}
+      <p class="muted">{{ t.no_quests }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

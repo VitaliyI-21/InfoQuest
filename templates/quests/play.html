@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% block title %}{{ quest.title }} — {{ t.app_name }}{% endblock %}
+{% block content %}
+<section class="stack-lg">
+  <div class="card card-row">
+    <div>
+      <div class="row small"><span class="chip chip-indigo mono">{{ quest.access_code }}</span><span class="muted">{{ quest.topic }}</span></div>
+      <h1 class="h1">{{ quest.title }}</h1>
+    </div>
+    <div class="progress-box">
+      <div class="row-between small bold"><span>{{ t.team_progress }}: {{ summary.done }} / {{ summary.total }}</span><span class="c-indigo">{{ summary.percent }}%</span></div>
+      <div class="progress"><span style="width: {{ summary.percent }}%"></span></div>
+    </div>
+  </div>
+
+  {% if preview %}<div class="alert info"><i data-lucide="eye" class="ic"></i>{{ t.preview_note }} <a href="{% url 'quest_edit' quest.pk %}">{{ t.back_to_builder }}</a></div>{% endif %}
+
+  <div class="player">
+    <aside class="card side-nav">
+      {% for key, label, icon in sections %}
+        <a href="{% url 'quest_section' quest.pk key %}" class="{% if key == section %}active{% endif %}"><i data-lucide="{{ icon }}" class="ic"></i>{{ label }}</a>
+      {% endfor %}
+    </aside>
+
+    <div class="card card-lg stack">
+    {% if section == 'intro' %}
+      <h2 class="h2">{{ t.sec_intro }}</h2>
+      <div class="prose">{{ quest.intro|linebreaks }}</div>
+      <div class="tiles">
+        <div class="tile"><b>{{ t.dodge_type }}:</b><br>{{ quest.get_task_type_display }}</div>
+        <div class="tile"><b>{{ t.duration }}:</b><br>{{ quest.duration }} {{ t.lessons }}</div>
+      </div>
+
+    {% elif section == 'task' %}
+      <h2 class="h2">{{ t.sec_task }}</h2>
+      <div class="callout-amber prose">{{ quest.task|linebreaks }}</div>
+
+    {% elif section == 'roles' %}
+      <h2 class="h2">{{ t.sec_roles }}</h2>
+      {% if team %}
+        <p class="muted small">{{ t.roles_intro }} {% if my_role %}{{ t.your_role }}: <b class="c-indigo">{{ my_role.name }}</b>.{% endif %}</p>
+      {% elif team_form %}
+        <div class="dashed-box stack">
+          <div class="bold">{{ t.join_team_title }}</div>
+          <p class="small muted">{{ t.join_team_hint }}</p>
+          <form method="post" action="{% url 'team_join' quest.pk %}" class="grid-3">{% csrf_token %}
+            <label class="field"><span class="label">{{ t.existing_team }}</span>
+              <select name="team" class="input">
+                <option value="">—</option>
+                {% for tm in team_form.fields.team.queryset %}<option value="{{ tm.pk }}">{{ tm.name }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="field"><span class="label">{{ t.new_team }}</span><input class="input" type="text" name="new_team_name" maxlength="80"></label>
+            <label class="field"><span class="label">{{ t.your_role }}</span>
+              <select name="role" class="input">
+                <option value="">—</option>
+                {% for r in team_form.fields.role.queryset %}<option value="{{ r.pk }}">{{ r.name }}</option>{% endfor %}
+              </select>
+            </label>
+            <div><button class="btn btn-primary" type="submit"><i data-lucide="user-plus" class="ic"></i>{{ t.join_team }}</button></div>
+          </form>
+        </div>
+      {% endif %}
+      <div class="stack-sm">
+        {% for r in roles %}
+        <div class="role-card{% if my_role and r.pk == my_role.pk %} mine{% endif %}">
+          <div class="bold">{{ r.name }}</div><div class="small muted">{{ r.duties }}</div>
+        </div>
+        {% empty %}<p class="muted">{{ t.empty }}</p>
+        {% endfor %}
+      </div>
+
+    {% elif section == 'process' %}
+      <h2 class="h2">{{ t.sec_process }}</h2>
+      {% if not team and not preview %}
+        <div class="alert warning"><a href="{% url 'quest_section' quest.pk 'roles' %}">{{ t.need_team }}</a></div>
+      {% endif %}
+      {% if stage_rows %}
+      <div class="stepper">
+        {% for row in stage_rows %}
+          {% if row.state == 'locked' %}
+          <span class="step locked{% if forloop.counter0 == current_index %} current{% endif %}">
+            <span class="step-top">{{ t.stage }} {{ forloop.counter }} • {{ t.locked_short }}</span><span class="step-title">{{ row.stage.title }}</span>
+          </span>
+          {% else %}
+          <a href="?stage={{ forloop.counter0 }}" class="step {{ row.state }}{% if forloop.counter0 == current_index %} current{% endif %}">
+            <span class="step-top">{{ t.stage }} {{ forloop.counter }} • {% if row.state == 'done' %}{{ t.done }}{% else %}{{ t.active }}{% endif %}</span><span class="step-title">{{ row.stage.title }}</span>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% with row=current stage=current.stage %}
+      <div class="divider"></div>
+      <div class="row-between">
+        <h3 class="h3">{{ t.stage }} {{ current_index|add:1 }}. {{ stage.title }}</h3>
+        <span class="chip chip-amber">{{ stage.points }} {{ t.points }}</span>
+      </div>
+
+      {% if row.state == 'locked' %}
+        <div class="locked-box"><i data-lucide="lock" class="ic-lg"></i><div>{{ t.locked_text }}</div></div>
+      {% else %}
+        <div class="prose">{{ stage.description|linebreaks }}</div>
+
+        {% if stage.kind == 'quiz' %}
+          <form method="post" action="{% url 'stage_submit' quest.pk stage.pk %}" class="stack-sm">{% csrf_token %}
+            {% for opt in stage.option_list %}
+            <button type="submit" name="choice" value="{{ forloop.counter0 }}" class="option{% if row.last and row.last.details.choice == forloop.counter0 %}{% if row.last.passed %} chosen-ok{% else %} chosen-bad{% endif %}{% endif %}"{% if not team %} disabled{% endif %}>
+              <b>{% cycle 'А' 'Б' 'В' 'Г' 'Ґ' 'Д' 'Е' 'Є' %})</b> {{ opt }}
+            </button>
+            {% endfor %}
+          </form>
+
+        {% elif stage.kind == 'code' %}
+          <form method="post" action="{% url 'stage_submit' quest.pk stage.pk %}" class="stack-sm">{% csrf_token %}
+            <textarea name="code" class="code-editor" rows="11" spellcheck="false">{% if row.last %}{{ row.last.answer }}{% else %}{{ stage.starter_code }}{% endif %}</textarea>
+            <div class="row">
+              {% if team %}<button class="btn btn-primary" type="submit"><i data-lucide="play" class="ic"></i>{{ t.run_tests }}</button>{% endif %}
+              <button class="btn btn-light" type="button" data-run><i data-lucide="terminal" class="ic"></i>{{ t.try_run }}</button>
+              <span class="small muted">{{ t.tests_count }}: {{ stage.tests.count }} • {{ t.checked_on_server }}</span>
+            </div>
+            <pre class="console" hidden></pre>
+          </form>
+          {% if row.last %}
+            {% if row.last.details.error %}<div class="test-row bad">✗ {{ t.error }}: {{ row.last.details.error }}</div>{% endif %}
+            <div class="stack-xs">
+            {% for r in row.last.details.results %}
+              <div class="test-row {% if r.ok %}ok{% else %}bad{% endif %}">{% if r.ok %}✓{% else %}✗{% endif %} {{ t.test }} {{ forloop.counter }}: {{ r.call }} → {{ r.got }}{% if not r.ok %} ({{ t.expected_short }} {{ r.expected }}){% endif %}</div>
+            {% endfor %}
+            </div>
+          {% endif %}
+
+        {% else %}
+          <form method="post" action="{% url 'stage_submit' quest.pk stage.pk %}" class="stack-sm">{% csrf_token %}
+            <textarea name="answer" rows="5" class="input" placeholder="{{ t.answer_placeholder }}">{% if row.last %}{{ row.last.answer }}{% endif %}</textarea>
+            {% if team %}<div><button class="btn btn-primary" type="submit"><i data-lucide="send" class="ic"></i>{{ t.submit }}</button></div>{% endif %}
+            <p class="small muted">{{ t.open_note }} ({{ t.up_to }} {{ stage.points }} {{ t.points }}).</p>
+          </form>
+          {% if row.last %}
+            {% if row.last.details.graded %}<div class="test-row ok">✓ {{ t.graded }}: {{ row.last.score }} / {{ stage.points }}</div>
+            {% else %}<div class="test-row wait">⏳ {{ t.awaiting_grade }}</div>{% endif %}
+          {% endif %}
+        {% endif %}
+
+        {% if stage.hint %}
+        <details class="hint"><summary>{{ t.hint }}</summary><div>{{ stage.hint|linebreaksbr }}</div></details>
+        {% endif %}
+      {% endif %}
+      {% endwith %}
+      {% else %}
+        <p class="muted">{{ t.empty }}</p>
+      {% endif %}
+
+    {% elif section == 'resources' %}
+      <h2 class="h2">{{ t.sec_resources }}</h2>
+      <p class="small muted">{{ t.resources_intro }}</p>
+      <div class="stack-sm">
+        {% for r in resources %}
+        <a class="link-card" href="{{ r.url }}" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="external-link" class="ic c-indigo"></i>
+          <div><div class="bold small">{{ r.title }}</div>{% if r.note %}<div class="xs muted">{{ r.note }}</div>{% endif %}</div>
+        </a>
+        {% empty %}<p class="muted">{{ t.empty }}</p>
+        {% endfor %}
+      </div>
+
+    {% elif section == 'evaluation' %}
+      <h2 class="h2">{{ t.sec_evaluation }}</h2>
+      <p class="small muted">{{ t.evaluation_intro }}</p>
+      <table class="table bordered">
+        <thead><tr><th>{{ t.criterion }}</th><th class="num">{{ t.max_points }}</th><th class="num">{{ t.your_score }}</th></tr></thead>
+        <tbody>
+        {% for c, score in criteria_rows %}
+          <tr><td>{{ c.name }}{% if c.description %}<div class="xs muted">{{ c.description }}</div>{% endif %}</td>
+              <td class="num bold">{{ c.max_points }}</td>
+              <td class="num">{% if score is not None %}{{ score }}{% else %}<span class="xs muted">—</span>{% endif %}</td></tr>
+        {% endfor %}
+          <tr class="total"><td>{{ t.rubric_total }}</td><td class="num">{{ summary.rubric_max }}</td><td class="num">{% if summary.rubric_complete %}{{ summary.rubric }}{% else %}—{% endif %}</td></tr>
+        </tbody>
+      </table>
+      <p class="xs muted">{{ t.auto_checked }}: {% for s in auto_stages %}{{ s.title }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}.</p>
+      <p class="xs muted">{{ t.grade_formula }}</p>
+
+    {% elif section == 'conclusion' %}
+      <h2 class="h2">{{ t.sec_conclusion }}</h2>
+      <div class="prose">{{ quest.conclusion|linebreaks }}</div>
+      {% if not preview %}
+      <form method="post" action="{% url 'feedback_submit' quest.pk %}" class="stack">{% csrf_token %}
+        {% if reflection %}
+        <div class="stack-sm">
+          <div class="bold">{{ t.reflection }}</div>
+          {% for i, q, a in reflection %}
+          <label class="field"><span class="label">{{ q }}</span><textarea name="r_{{ i }}" rows="2" class="input">{{ a }}</textarea></label>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <div class="panel-soft stack-sm">
+          <div class="bold">{{ t.feedback_title }}</div>
+          <div class="stars" data-stars>
+            {% for n in "12345" %}
+            <label><input type="radio" name="rating" value="{{ n }}" {% if feedback and feedback.rating|stringformat:'s' == n %}checked{% endif %} required><span>★</span></label>
+            {% endfor %}
+          </div>
+          <textarea name="text" rows="2" class="input" placeholder="{{ t.feedback_placeholder }}">{% if feedback %}{{ feedback.text }}{% endif %}</textarea>
+          <div><button class="btn btn-teal" type="submit">{% if feedback %}✓ {{ t.feedback_update }}{% else %}{{ t.send_feedback }}{% endif %}</button></div>
+        </div>
+      </form>
+      {% endif %}
+    {% endif %}
+
+    {% if next_section and section != 'process' %}
+      <div><a class="btn btn-primary" href="{% url 'quest_section' quest.pk next_section %}">{{ t.next }} →</a></div>
+    {% endif %}
+    </div>
+
+    <aside class="stack">
+      <div class="card stack-sm">
+        <div class="row bold"><i data-lucide="users" class="ic-md c-teal"></i>{% if team %}{{ team.name }}{% elif preview %}{{ t.preview }}{% else %}{{ t.no_team_yet }}{% endif %}</div>
+        {% for m in memberships %}
+          <div class="row-between xs"><span class="bold">{{ m.student.display_name }}</span><span class="chip chip-slate">{% if m.role %}{{ m.role.name }}{% else %}—{% endif %}</span></div>
+        {% endfor %}
+      </div>
+      <div class="dark-card">
+        <div class="bold">{{ t.mentor_tip }}</div>
+        <p>{{ t.mentor_text }}</p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

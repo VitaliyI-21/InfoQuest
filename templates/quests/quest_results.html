@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.results }}: {{ quest.title }} — {{ t.app_name }}{% endblock %}
+{% block content %}
+<section class="stack-lg">
+  <div class="card card-row">
+    <div>
+      <p class="xs muted"><a href="{% url 'my_results' %}">← {{ t.results }}</a></p>
+      <h1 class="h1">{{ quest.title }}</h1>
+      <p class="small muted">{% if team %}{{ t.team }}: {{ team.name }}{% else %}{{ t.no_team_yet }}{% endif %}</p>
+    </div>
+    <a class="btn btn-light btn-sm" href="{% url 'quest_section' quest.pk 'intro' %}">{{ t.open }}</a>
+  </div>
+
+  <div class="grid-3">
+    <div class="card stat"><div class="stat-label">{{ t.stages_done }}</div><div class="stat-value">{{ summary.done }} / {{ summary.total }}</div></div>
+    <div class="card stat"><div class="stat-label">{{ t.points }}</div><div class="stat-value">{{ summary.auto }} / {{ summary.auto_max }}</div></div>
+    <div class="card stat"><div class="stat-label">{{ t.grade }}</div><div class="stat-value">{% if summary.grade %}{{ summary.grade }} / 12{% else %}<span class="small muted">{{ t.awaiting_eval }}</span>{% endif %}</div></div>
+  </div>
+
+  <div class="card card-lg">
+    <h2 class="h3 mb">{{ t.stages_title }}</h2>
+    <table class="table">
+      <thead><tr><th>{{ t.stage }}</th><th>{{ t.status }}</th><th class="num">{{ t.attempts }}</th><th class="num">{{ t.points }}</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ forloop.counter }}. {{ row.stage.title }}</td>
+          <td>{% if row.state == 'done' %}✓ {{ t.done }}{% elif row.state == 'open' %}● {{ t.active }}{% else %}🔒 {{ t.locked_short }}{% endif %}</td>
+          <td class="num">{{ row.attempts }}</td>
+          <td class="num">{{ row.best }} / {{ row.stage.points }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-lg">
+    <h2 class="h3 mb">{{ t.badges }}</h2>
+    <div class="badge-wrap">
+      {% for b in badges %}
+        <span class="badge-chip">
+          {% if b.stage %}💻 {{ b.stage.title }}
+          {% elif b.code == 'first_step' %}🚀 {{ t.badge_first_step }}
+          {% elif b.code == 'clean_code' %}✨ {{ t.badge_clean_code }}
+          {% elif b.code == 'finisher' %}🏁 {{ t.badge_finisher }}
+          {% elif b.code == 'reflective' %}💬 {{ t.badge_reflective }}{% endif %}
+        </span>
+      {% empty %}
+        <span class="small muted">{{ t.no_badges }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <form method="post" action="{% url 'feedback_submit' quest.pk %}" class="card card-lg stack">{% csrf_token %}
+    <input type="hidden" name="next" value="results">
+    <h2 class="h3">{{ t.feedback_title }}</h2>
+    {% if reflection %}
+    <div class="stack-sm">
+      <div class="bold">{{ t.reflection }}</div>
+      {% for i, q, a in reflection %}
+      <label class="field"><span class="label">{{ q }}</span><textarea name="r_{{ i }}" rows="2" class="input">{{ a }}</textarea></label>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="stars" data-stars>
+      {% for n in "12345" %}
+      <label><input type="radio" name="rating" value="{{ n }}" {% if feedback and feedback.rating|stringformat:'s' == n %}checked{% endif %} required><span>★</span></label>
+      {% endfor %}
+    </div>
+    <textarea name="text" rows="2" class="input" placeholder="{{ t.feedback_placeholder }}">{% if feedback %}{{ feedback.text }}{% endif %}</textarea>
+    <div><button class="btn btn-teal" type="submit">{% if feedback %}✓ {{ t.feedback_update }}{% else %}{{ t.send_feedback }}{% endif %}</button></div>
+  </form>
+</section>
+{% endblock %}
